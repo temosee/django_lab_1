@@ -1,0 +1,19 @@
+{% load book_extras %}
+<article class="card">
+    <h2>{{ book.title|upper }}</h2>
+    <div class="author">{{ book.author }}</div>
+    <div class="meta">
+        <span class="badge">{{ book.genre }}</span>
+        <span>{{ book.year }} г. · на полке {{ book.year|book_age }} лет</span>
+    </div>
+    <p class="desc">{{ book.description|truncatewords:20|default:"Описание скоро появится." }}</p>
+    <div class="footer-row">
+        <span class="price">{{ book.price|ruble }}</span>
+        {% book_status book.in_stock as status_text %}
+        {% if book.in_stock %}
+            <span class="status ok">{{ status_text }}</span>
+        {% else %}
+            <span class="status no">{{ status_text }}</span>
+        {% endif %}
+    </div>
+</article>

@@ -1,0 +1,85 @@
+{% load book_extras %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Каталог книг{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Verdana, sans-serif;
+            background: #eceff1;
+            color: #263238;
+        }
+        a { color: #3a6ea5; }
+        header {
+            background: #2f4858;
+            color: #fff;
+            padding: 22px 40px;
+        }
+        header h1 { margin: 0; font-size: 27px; }
+        header p { margin: 6px 0 0; font-size: 14px; color: #c7d2da; }
+        main { padding: 30px 40px; max-width: 1100px; margin: 0 auto; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #dde1e6;
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+        }
+        .card h2 { margin: 0 0 6px; font-size: 18px; }
+        .card .author { color: #5b6671; font-size: 14px; margin-bottom: 10px; }
+        .card .meta { font-size: 13px; color: #5b6671; margin-bottom: 10px; }
+        .card .desc { font-size: 14px; line-height: 1.5; flex-grow: 1; }
+        .card .footer-row {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        .price { font-weight: 600; }
+        .status { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .status.ok { background: #e2f0e4; color: #2e7d4f; }
+        .status.no { background: #f7e3e0; color: #b3402f; }
+        .empty { padding: 40px; text-align: center; color: #5b6671; }
+        footer {
+            padding: 18px 40px;
+            text-align: center;
+            color: #5b6671;
+            font-size: 13px;
+            border-top: 1px solid #dde1e6;
+            margin-top: 36px;
+        }
+        .badge {
+            display: inline-block;
+            background: #eef1f4;
+            color: #2f4858;
+            padding: 2px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>{% block header %}Книжный каталог{% endblock %}</h1>
+        <p>Всего в каталоге: {% total_books %} {% total_books as n %}{{ n|pluralize_ru:"книга,книги,книг" }}</p>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        © {% current_year %} — Лабораторная работа №1
+    </footer>
+</body>
+</html>
